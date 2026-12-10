@@ -1,0 +1,41 @@
+.signature { padding: 60px 6% 80px; }
+
+/* Card stays black in both light and dark mode */
+.sig-card { position: relative; overflow: hidden; text-align: center; padding: 40px 20px 60px; background: #080808; border: 1px solid var(--line); border-radius: 20px; cursor: crosshair; touch-action: pan-y; }
+.sig-label { color: #6d6d73; font-size: 12px; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 10px; }
+
+.sig-text { position: relative; display: inline-block; font: clamp(56px, 15vw, 210px)/1.1 "Russo One", "Anton", Impact, sans-serif; user-select: none; }
+
+/* Dark letters */
+.sig-base { background: linear-gradient(180deg, #3b3b3f, #1f1f22); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+/* Colorful fluid letters, only visible in a small circle around the cursor */
+.sig-glow {
+  --x: -500px; --y: -500px;
+  position: absolute; inset: 0; color: transparent; opacity: 0; transition: opacity 0.4s;
+  background:
+    radial-gradient(circle at 15% 30%, #ff3b4e, transparent 30%),
+    radial-gradient(circle at 40% 70%, #ff3bd5, transparent 30%),
+    radial-gradient(circle at 55% 30%, #ffe53b, transparent 30%),
+    radial-gradient(circle at 75% 60%, #2bff9e, transparent 30%),
+    radial-gradient(circle at 90% 30%, #b03bff, transparent 30%),
+    #3bb8ff;
+  background-size: 250% 250%;
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-mask-image: radial-gradient(circle 0.85em at var(--x) var(--y), #000 0%, rgba(0,0,0,0.6) 40%, transparent 100%);
+  mask-image: radial-gradient(circle 0.85em at var(--x) var(--y), #000 0%, rgba(0,0,0,0.6) 40%, transparent 100%);
+  animation: fluid 5s ease-in-out infinite alternate, colors 7s linear infinite;
+}
+.sig-card.active .sig-glow { opacity: 1; }
+
+@keyframes fluid {
+  0%   { background-position: 0% 0%; }
+  50%  { background-position: 100% 40%; }
+  100% { background-position: 30% 100%; }
+}
+@keyframes colors {
+  from { filter: hue-rotate(0deg) saturate(1.4) drop-shadow(0 0 14px rgba(255, 80, 120, 0.45)); }
+  to   { filter: hue-rotate(360deg) saturate(1.4) drop-shadow(0 0 14px rgba(255, 80, 120, 0.45)); }
+}
+
+@media (prefers-reduced-motion: reduce) { .sig-glow { animation: none; } }

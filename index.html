@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Muhammad Habib | Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Allura&family=Anton&family=Inter:wght@400;500;700&family=Russo+One&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/home.css">
+  <link rel="stylesheet" href="css/about.css">
+  <link rel="stylesheet" href="css/skills.css">
+  <link rel="stylesheet" href="css/projects.css">
+  <link rel="stylesheet" href="css/education.css">
+  <link rel="stylesheet" href="css/experience.css">
+  <link rel="stylesheet" href="css/certifications.css">
+  <link rel="stylesheet" href="css/contact.css">
+  <link rel="stylesheet" href="css/signature.css">
+</head>
+<body>
+  <header class="navbar">
+    <a class="logo" href="#home">MH<span>.</span></a>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="#home" class="active">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#certifications">Certifications</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <button class="theme-btn" type="button">&#9728; Light</button>
+    <button class="menu-btn" type="button" aria-label="Open menu">&#9776;</button>
+  </header>
+
+  <!-- Each section is loaded from its own file -->
+  <main>
+    <div data-include="sections/home.html"></div>
+    <div data-include="sections/about.html"></div>
+    <div data-include="sections/skills.html"></div>
+    <div data-include="sections/projects.html"></div>
+    <div data-include="sections/education.html"></div>
+    <div data-include="sections/experience.html"></div>
+    <div data-include="sections/certifications.html"></div>
+    <div data-include="sections/contact.html"></div>
+    <div data-include="sections/signature.html"></div>
+  </main>
+
+  <footer class="footer">&copy; 2026 Muhammad Habib. All rights reserved.</footer>
+  <script src="js/script.js"></script>
+</body>
+</html>

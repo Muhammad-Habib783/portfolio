@@ -1,0 +1,2 @@
+.jobs { display: grid; gap: 20px; max-width: 800px; }
+.jobs article { background: var(--card); border-left: 3px solid var(--red); padding: 24px; }

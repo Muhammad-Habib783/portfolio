@@ -1,0 +1,16 @@
+.project-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; align-items: stretch; }
+
+/* Each card is a column, so the bottom part can be pushed down */
+.project { display: flex; flex-direction: column; height: 100%; background: var(--card); border: 1px solid var(--line); padding: 14px; }
+.project:hover { border-color: var(--red); }
+
+.cover { height: 170px; flex-shrink: 0; display: flex; align-items: center; padding: 20px; margin-bottom: 14px; color: #fff; font: 32px "Anton", Impact, sans-serif; background: linear-gradient(120deg, #26262b 30%, #ff4d5a); }
+
+/* Same space for one-line and two-line titles */
+.project h3 { min-height: 2.4em; margin-bottom: 8px; }
+.project h3 span { color: var(--red); margin-right: 8px; }
+
+/* Description takes the free space, so tech + GitHub sit at the bottom */
+.project .muted { flex: 1; }
+.project .tech { margin-top: 12px; }
+.project a { color: var(--red); font-weight: 700; margin-top: 4px; }
